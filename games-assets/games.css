@@ -201,3 +201,94 @@ li p{color:var(--tone);margin-top:.85rem}
  .stores{gap:.44rem}
  .stores a{gap:.35rem;padding-inline:.7rem}
 }
+
+/* Languages travel with the link. No cookies or scripts. */
+body{margin-top:0}
+.jump{display:block;position:relative;height:0;width:0;outline:none}
+.topjump{position:absolute;inset:0 auto auto 0}
+.tr[lang]:not([lang="en"]){display:none}
+.brand{position:relative}
+.home-hit{position:absolute;inset:0;border-radius:.3rem}
+a.artwork-link{color:inherit;text-decoration:none}
+.artwork-link::after{position:absolute;content:"";inset:-1rem}
+.stage .title{position:static;padding-top:7%;height:100%;isolation:isolate}
+.artwork-link:focus-visible{outline-offset:3px}
+.stage:focus-within{outline:3px solid #1273e1;outline-offset:-6px}
+.language{display:none;align-items:center;justify-content:flex-end;column-gap:clamp(.65rem,1.9vw,1.45rem);flex-wrap:wrap;padding-top:.45rem}
+.language a{display:inline-flex;align-items:center;min-height:2.16rem;font-size:.95rem;text-decoration:none;color:var(--tone);text-underline-offset:.32rem;text-decoration-thickness:2px}
+.language a[lang="en"]{color:var(--orange);font-weight:700;text-decoration:underline}
+.language a:hover{color:var(--orange)}
+.language a:is([lang="ja"],[lang="ar"]){font-size:.92rem}
+main .intro{margin-top:clamp(.5rem,1.5vw,1.2rem)}
+main .hero{margin-top:.7rem}
+bdi[dir="rtl"], [lang="ar"],[lang="ja"]{letter-spacing:normal}
+bdi[dir="rtl"]{font-family:system-ui,sans-serif}
+body:has(.jump[data-lang="ar"]:target) :is(.faq,.support>div,.start,.play>h2,.play>p,.big,.fine,.under p,.intro,.hero .kicker){direction:rtl;text-align:right}
+body:has(.jump[data-lang="ar"]:target) li::before{float:right;margin-left:.85rem;margin-right:0}
+body:has(.jump[data-lang="ar"]:target) .play>p{margin-left:auto}
+body:has(.jump[data-lang="ar"]:target) :is(.big,.fine,.under p){margin-right:auto;text-align:left}
+body:has(.jump[data-lang="ja"]:target) :is(.support p,.start,.faq p,.play p,.big,.fine,.under p){line-height:1.75}
+body:has(.jump[data-lang="ja"]:target) .kicker{letter-spacing:.015em}
+body:has(.jump:is([data-lang="ar"],[data-lang="ja"]):target) :is(.intro,h2,h3){line-height:1.32}
+.faq{display:grid;grid-template-columns:30% 1fr;gap:6%;margin-top:clamp(3rem,6.2vw,5rem)}
+.faq h2{font-size:clamp(1.7rem,3.8vw,2.4rem)}
+.faq summary{display:flex;justify-content:space-between;align-items:baseline;gap:1em;cursor:pointer;list-style:none;padding-block:1.1rem;font-weight:700;font-size:1.19rem;line-height:1.36}
+.faq summary::-webkit-details-marker{display:none}
+.faq details{border-top:1px solid var(--line)}
+.faq summary::after{font:500 1.4rem/1 Barlow,sans-serif;content:'+';color:var(--orange)}
+.faq details[open] summary::after{content:'−'}
+.faq summary:focus-visible{outline:3px solid #1273e1;outline-offset:3px}
+.faq p{max-width:62ch;padding-bottom:1.35rem;color:var(--tone)}
+@media(max-width:48rem){
+ .language{justify-content:space-between;padding-top:.28rem;column-gap:.45rem}
+ .language a{font-size:.95rem;min-height:2.625rem}
+ main .hero{margin-top:.28rem}
+ main .intro{margin-top:1.1rem;margin-bottom:1.65rem}
+ .faq{display:block}
+ .faq h2{margin-bottom:1.2rem}
+ .faq summary{font-size:1.13rem}
+ .stage .title{padding-top:6%}
+}
+@media(max-width:23.5rem){.language a,.language a:is([lang="ja"],[lang="ar"]){font-size:.82rem}}
+@media(min-width:48.01rem) and (max-height:820px){
+  header{padding:.86rem 0}
+  .language{padding-top:.18rem}
+  main .intro{margin-top:.38rem;margin-bottom:1.38rem}
+}
+@media(min-width:48.01rem) and (max-width:63rem){
+ .hero .stores{gap:.42rem}
+ .hero .stores a{gap:.42rem;padding-inline:.77rem}
+}
+@media print{.language{display:none!important}.faq details>*{display:block}}
+
+@media(max-width:25rem) and (max-height:44rem){
+ header{padding:.75rem 0;gap:.65rem}
+ .language{padding-top:0}
+ main .intro{font-size:clamp(1.5rem,7.6vw,1.9rem);line-height:1.04;margin:.48rem 0 1rem}
+ main .hero{margin-top:.1rem}
+ .hero .stores{margin-top:1rem}
+ .hero-text{padding-top:.95rem}
+ .hero .big,.under p{font-size:1.06rem}
+ .hero .kicker{font-size:.77rem;letter-spacing:.085em}
+ .under p{margin-bottom:1rem}
+}
+@media(max-height:37rem) and (max-width:23.5rem){
+ .hero .title{margin:.5rem 0}
+ .hero .big,.under p{font-size:1.035rem;line-height:1.3}
+ .under{padding-top:.8rem}
+ .language a{min-height:2.26rem}
+ .hero .scene,.stage{aspect-ratio:2}
+ body:has(.jump[data-lang="ja"]:target) :is(.big,.under p){line-height:1.46}
+}
+
+@supports selector(body:has(:target)) {
+.language{display:flex}
+body:has(.jump[data-lang="es"]:target) .tr[lang="en"]{display:none} body:has(.jump[data-lang="es"]:target) .tr[lang="es"]{display:revert} body:has(.jump[data-lang="es"]:target) .guide[lang="es"], body:has(.jump[data-lang="es"]:target) .help-link[lang="es"]{display:flex}
+body:has(.jump[data-lang="es"]:target) .language a[lang="en"]{color:var(--tone);text-decoration:none;font-weight:500} body:has(.jump[data-lang="es"]:target) .language a[lang="es"]{color:var(--orange);font-weight:700;text-decoration:underline}
+body:has(.jump[data-lang="pt-BR"]:target) .tr[lang="en"]{display:none} body:has(.jump[data-lang="pt-BR"]:target) .tr[lang="pt-BR"]{display:revert} body:has(.jump[data-lang="pt-BR"]:target) .guide[lang="pt-BR"], body:has(.jump[data-lang="pt-BR"]:target) .help-link[lang="pt-BR"]{display:flex}
+body:has(.jump[data-lang="pt-BR"]:target) .language a[lang="en"]{color:var(--tone);text-decoration:none;font-weight:500} body:has(.jump[data-lang="pt-BR"]:target) .language a[lang="pt-BR"]{color:var(--orange);font-weight:700;text-decoration:underline}
+body:has(.jump[data-lang="ja"]:target) .tr[lang="en"]{display:none} body:has(.jump[data-lang="ja"]:target) .tr[lang="ja"]{display:revert} body:has(.jump[data-lang="ja"]:target) .guide[lang="ja"], body:has(.jump[data-lang="ja"]:target) .help-link[lang="ja"]{display:flex}
+body:has(.jump[data-lang="ja"]:target) .language a[lang="en"]{color:var(--tone);text-decoration:none;font-weight:500} body:has(.jump[data-lang="ja"]:target) .language a[lang="ja"]{color:var(--orange);font-weight:700;text-decoration:underline}
+body:has(.jump[data-lang="ar"]:target) .tr[lang="en"]{display:none} body:has(.jump[data-lang="ar"]:target) .tr[lang="ar"]{display:revert} body:has(.jump[data-lang="ar"]:target) .guide[lang="ar"], body:has(.jump[data-lang="ar"]:target) .help-link[lang="ar"]{display:flex}
+body:has(.jump[data-lang="ar"]:target) .language a[lang="en"]{color:var(--tone);text-decoration:none;font-weight:500} body:has(.jump[data-lang="ar"]:target) .language a[lang="ar"]{color:var(--orange);font-weight:700;text-decoration:underline}
+}
