@@ -122,7 +122,20 @@ canvas{position:absolute;height:100%;width:100%;max-height:430px;object-fit:cont
 @media(max-width:850px){.rate{grid-template-columns:1.1fr 1fr}.rateSummary{align-self:start}}
 @media(max-width:710px){.rate{grid-template-columns:1fr;padding:20px}.rateSummary{padding:18px}.rateInputs>.between{flex-wrap:wrap}#rateFields{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.intro h1{text-wrap:balance}}
 @media(max-width:410px){.rate{padding:17px}#rateFields{grid-template-columns:1fr}#rateBreakdown div{gap:7px;flex-wrap:wrap}#rateBreakdown dd{margin-left:auto}}
-
+.fullKit{display:flex;align-items:center;justify-content:space-between;gap:21px 38px;padding:27px clamp(4px,1vw,12px);border-bottom:1px solid var(--line);margin-top:7px}
+.fullKit h2{font-size:clamp(23px,2.4vw,27px);line-height:1.22}.fullKit p{margin-top:9px;max-width:63ch;font-size:15px;line-height:1.56}
+.fullKit .button{text-align:center;flex:none;min-height:44px;text-decoration:none;line-height:1.35;max-width:100%;color:var(--wine);border-color:#b9a2a3}
+@media(max-width:770px){.fullKit{align-items:flex-start;flex-direction:column;gap:16px;padding:23px 4px}}
+@media(max-width:470px){.fullKit .button{width:100%;white-space:normal}}
+@media print{.fullKit{display:none!important}}
+.fullKit>div{min-width:0}.fullKit:has(details[open]){align-items:flex-start}
+#carry{margin-top:13px;font-size:15px;max-width:62ch}
+#carry summary{display:flex;justify-content:flex-start;gap:12px;cursor:pointer;color:var(--wine);line-height:1.55;padding:4px 0}
+#carry summary:hover{text-decoration:underline}#carry summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#carry p{font-size:14px;line-height:1.54}
+#carryStatus{font-weight:620;overflow-wrap:anywhere;color:var(--green)}
+#carryStatus.warn{color:#78371d}#carrySave{margin:12px 0 3px;white-space:normal;min-height:44px}
+@media(max-width:470px){#carrySave{width:100%}}
 </style></head>
 <body><a class="skip" href="#main">Skip to workspace</a>
 <noscript>Enable JavaScript locally to use this tool. No network connection is required.</noscript>
@@ -163,6 +176,17 @@ canvas{position:absolute;height:100%;width:100%;max-height:430px;object-fit:cont
 <dl id="rateBreakdown"><div><dt>Materials</dt><dd id="rateGoods"></dd></div><div><dt>Shop time</dt><dd id="rateWork"></dd></div><div><dt>Order fee</dt><dd id="rateFixed"></dd></div><div><dt>Estimated cost</dt><dd id="rateCost"></dd></div><div><dt>Estimated profit</dt><dd id="rateGain"></dd></div></dl>
 <p class="hint">Internal estimate before tax and selling fees. Check your actual costs before quoting.</p></div>
 </aside></section>
+<section class="fullKit" aria-labelledby="kitLabel">
+<div><h2 id="kitLabel">Need a quote for a customer?</h2>
+<p>The desktop kit separates machine time from labour, compares batch sizes and prints a quote without your internal costs. <a href="https://gerardu.github.io/stitch/portfolio/">Preview the four tools</a></p>
+<details id="carry">
+<summary>Use this estimate in the kit</summary>
+<p>Save a private job file. In the kit’s pricing calculator, choose <strong>Open job</strong> and select the JSON file. The free calculator cannot reopen it.</p>
+<p>The file keeps your counts and costs. It leaves out the design and its filename. Do not send it to customers.</p>
+<p>Materials go under Blank and the order fee goes under Other costs. The shop rate goes under Labour with 100% attendance and a zero machine rate. Review these settings before adding costs.</p>
+<p id="carryStatus" role="status"></p><button class="soft" type="button" id="carrySave"><svg aria-hidden="true" focusable="false" class="i" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg> Save job for the kit</button></details></div>
+<a class="button soft" href="https://mosart-stitch.itch.io/embroidery-pricing-calculator" target="_blank" rel="noopener noreferrer" data-kit-link>View kit on itch.io <svg aria-hidden="true" focusable="false" class="i" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
+</section>
 <section class="explainer" id="how">
 <div><h2>How long will it take to stitch?</h2>
 <p>Divide the stitch count by your machine’s effective speed, then add time for colour changes, other stops and delays. Multiply that by the number of runs.</p>
@@ -177,7 +201,7 @@ canvas{position:absolute;height:100%;width:100%;max-height:430px;object-fit:cont
 <p>Preview colours are illustrative. Dimensions reflect the outermost needle points. Some export variants need manual entry. Check the original file and machine display before quoting or stitching.</p></div>
 <div class="resource"><h3>How do I price embroidery?</h3><p>Add materials, shop time and any fixed order cost. For a 20% margin, divide that cost by 0.80. A batch that costs $80 would need $100 in sales before tax and selling fees. For ten pieces, that is $10 each.</p><p>The calculator rounds shop time to the nearest cent, then rounds the unit price up to meet the chosen margin. Include partial runs when using multiple heads.</p><a href="https://www.etsy.com/shop/MosartStitch" rel="noopener noreferrer" id="shopLink">Visit Mosart Stitch on Etsy <svg aria-hidden="true" focusable="false" class="i" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></div>
 </div></section>
-<p class="hint last">This free tool runs in your browser. The offline copy contains the example only. Open the saved HTML file in a current desktop browser. Your designs and inputs stay out of the download.</p>
+<p class="hint last">This free tool runs in your browser. “Save offline” saves an HTML copy of the calculator with example data only. Open it in a current desktop browser. “Save job for the kit” creates a separate JSON file with your private costs and counts.</p>
 <p class="hint byline">Mosart Stitch · <a href="https://gerardu.github.io/stitch/portfolio/">View the design portfolio</a> · Creative Fabrica account ID ending in 94</p>
 </main>
 
@@ -830,6 +854,57 @@ const StitchEstimate=(()=>{
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=StitchEstimate;
 
+// A data-only bridge to the existing job format. Leave all client details blank.
+const KitJob=(()=>{
+  function prepare(v,currency,allowed,summary){
+    if(!Array.isArray(allowed)||!allowed.includes(currency))throw Error('Choose a supported currency.');
+    // Only the typed numbers are eligible. No file names, paths, designs or page URLs.
+    const normalized=(key,max,places,label)=>{
+      const s=String(v[key]??'').trim().replace(',','.');
+      const n=Number(s);
+      if(!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)||!Number.isFinite(n)||n<0||n>max)throw Error('The kit accepts up to '+max.toLocaleString('en-US')+' for '+label+'.');
+      const digits=(s.split('.')[1]||'').replace(/0+$/,'').length;
+      if(digits>places)throw Error('For the kit, use at most '+places+' decimal '+(places===1?'place':'places')+' for '+label+'.');
+      return n.toFixed(digits);
+    };
+    const number=(key,max)=>normalized(key,max,0,key);
+    const fields={
+      qty:number('qty',100000),heads:number('heads',100),spm:number('spm',5000),
+      changeSec:normalized('changeSec',3600,1,'seconds per stop'),
+      extraRun:normalized('extraRun',1440,2,'extra minutes per run'),
+      prep:normalized('prep',10080,2,'setup minutes'),
+      handling:normalized('handling',1440,2,'handling time'),
+      watch:'100',labour:normalized('shopRate',10000,2,'the hourly shop rate'),machine:'0',
+      blank:normalized('unitCost',100000,2,'materials per piece'),supplies:'0',thread:'0',
+      designFee:'0',other:normalized('orderFee',100000,2,'extra cost per order'),buffer:'0',
+      margin:normalized('targetMargin',95,2,'the target margin'),percentFee:'0',fixedFee:'0',
+      payments:'1',tax:'0',minimum:'0',deposit:'0',proposed:''
+    };
+    const location={name:'Placement 1',stitches:number('stitches',5000000),stops:number('stops',9999)};
+    const job={type:'mosart-pricing',version:1,name:'Embroidery order',currency,fields,
+      customer:{business:'',contact:'',customer:'',ref:'',issued:'',valid:'',note:''},
+      tiers:[...new Set([1,6,12,24,48,+fields.qty])].sort((a,b)=>a-b).join(', '),locations:[location]};
+    // In the full calculator setup and attended time round on separate cost lines.
+    const u=Object.fromEntries(Object.entries(fields).map(([k,a])=>[k,Number(a)]));
+    if(!u.spm||!u.qty||!u.heads||!Number(location.stitches))throw Error('Check the stitch count and machine settings.');
+    const runs=Math.ceil(u.qty/u.heads);
+    const runtime=runs*(+location.stitches/u.spm+location.stops*u.changeSec/60)+u.extraRun*runs;
+    const attended=u.prep+u.qty*u.handling+runtime*u.watch/100;
+    const cents=x=>Math.round(x*100+1e-8);
+    const kitCost=cents(u.qty*u.blank)+cents((attended-u.prep)*u.labour/60)+cents(u.other+u.prep*u.labour/60);
+    if(!kitCost)throw Error('Add a cost before saving for the kit.');
+    const margin=u.margin/100;
+    let unit=Math.ceil((kitCost/(1-margin))/u.qty-1e-8);
+    if(unit*u.qty-kitCost+1e-7<unit*u.qty*margin)unit++;
+    const kitTotal=unit*u.qty;
+    if(!Number.isSafeInteger(kitTotal)||kitTotal>1e13)throw Error('This total exceeds the kit’s limit. Check the rates and quantities.');
+    if(summary.pieces!==u.qty||Math.abs(kitCost-summary.cost)>1)throw Error('Recheck the estimate before saving.');
+    return {job,kitTotal,rounding:kitTotal!==summary.total||kitCost!==summary.cost};
+  }
+  return {prepare};
+})();
+if(typeof module!=='undefined')module.exports=KitJob;
+
 (()=>{
   const original='<!doctype html>\n'+document.documentElement.outerHTML;
   const demo=Preview.meadow();
@@ -841,7 +916,22 @@ if(typeof module!=='undefined'&&module.exports)module.exports=StitchEstimate;
   const rates={unitCost:['Blank and supplies / piece','5.00'],shopRate:['Shop rate / hour','30.00'],orderFee:['Extra cost / order','8.00'],targetMargin:['Target margin (%)','20']};
   by('rateFields').innerHTML=Object.entries(rates).map(([k,[label,v]])=>decimal(k,v,label)).join('')+currencyPicker('rateCurrency','USD');
   by('resetRates').onclick=()=>{for(const [k,[,v]] of Object.entries(rates))by(k).value=v;by('rateCurrency').value='USD';calc()};
-  function showRateError(message){by('rateResult').hidden=true;put('rateError',message);by('rateError').hidden=false}
+  const saveKit=by('carrySave');
+  let readyJob;
+  function showTransfer(note,job=null,warn=false){
+    readyJob=job;
+    saveKit.disabled=!job;
+    by('carryStatus').className=warn?'warn':'';
+    put('carryStatus',note);
+  }
+  saveKit.onclick=()=>{
+    calc();
+    if(!readyJob)return;
+    download('Mosart-Stitch-Job.json',JSON.stringify(readyJob,null,2),'application/json');
+    notify('Private job download requested. Check your Downloads folder.');
+  };
+  function showRateError(message){
+    showTransfer('Check the estimate above before you save the job.',null,true);by('rateResult').hidden=true;put('rateError',message);by('rateError').hidden=false}
   function price(){
     const currency=by('rateCurrency').value;
     try{
@@ -854,6 +944,11 @@ if(typeof module!=='undefined'&&module.exports)module.exports=StitchEstimate;
       put('rateUnit',currency+' / piece');
       put('rateBatch',fmt(q.pieces)+(q.pieces===1?' piece':' pieces')+' · '+money(q.total)+' total');
       by('rateResult').hidden=false;by('rateError').hidden=true;
+      try{
+        const r=KitJob.prepare(values,currency,currencies,q);
+        const info='Your order total in the kit is '+money(r.kitTotal)+' '+currency+' before tax.';
+        showTransfer(r.rounding?info+' The kit rounds setup and work time separately. Review the total before quoting.':info,r.job,r.rounding);
+      }catch(e){showTransfer(errorText(e),null,true)}
     }catch(e){showRateError(errorText(e))}
   }
   let current=demo,seq=0;
